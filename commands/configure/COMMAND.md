@@ -8,6 +8,8 @@ Configure which Mariano Closs sounds play for Claude Code lifecycle events.
 /closs-configure              # Interactive mode
 /closs-configure Stop 1       # Direct mode: map Stop event to sound #1 (GOOOL!)
 /closs-configure Stop         # Disable the Stop event (empty mapping)
+/closs-configure threshold 30 # Set minimum duration threshold (seconds)
+/closs-configure threshold 0  # Disable threshold (always play sounds)
 ```
 
 ## Instructions for Claude
@@ -27,6 +29,11 @@ You are helping the user configure Mariano Closs football narrator sounds for Cl
 - TaskCompleted, SubagentStop, SubagentStart, PreCompact
 
 ### Direct Argument Mode
+
+If the user ran `/closs-configure threshold <N>`:
+- Set `_min_seconds` to the integer `<N>` in `__PLUGIN_ROOT__/config/sound-map.json`
+- If `<N>` is 0, confirm: "Threshold disabled — sounds will play on every event!"
+- Otherwise confirm: "Threshold set to N seconds — sounds only play when Claude works longer than that!"
 
 If the user ran `/closs-configure <Event> <Number>`:
 - Map the named event to the sound with that number prefix
@@ -66,12 +73,13 @@ If no arguments were given, run the interactive flow:
 
 ### JSON Format Rules
 
-Always write the complete `config/sound-map.json` (all 12 events + `_comment`). Never write partial JSON. Preserve the `_comment` key. Use exact filenames from the sounds directory.
+Always write the complete `config/sound-map.json` (all 12 events + `_comment` + `_min_seconds`). Never write partial JSON. Preserve the `_comment` and `_min_seconds` keys. Use exact filenames from the sounds directory.
 
 Example of a valid write:
 ```json
 {
   "_comment": "Map hook event names to MP3 filenames in sounds/. Empty string to disable.",
+  "_min_seconds": 30,
   "Stop":               "1-mariano-closs-ahi-estaaaaa-gooool.mp3",
   "Notification":       "2-mariano-closs-atencion.mp3",
   "SessionStart":       "",

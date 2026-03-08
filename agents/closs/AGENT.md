@@ -52,11 +52,22 @@ claude_code_closs_hook/
 9-benetooooo-mariano-closs.mp3            # Beneto player call
 ```
 
+## Minimum Duration Threshold
+
+The `_min_seconds` config option (default: 30) controls how long Claude must work before sounds play. This prevents sounds from firing on quick interactions, turning them into useful "Claude is done!" notifications.
+
+- On `UserPromptSubmit`: the script writes the current timestamp to `/tmp/closs-prompt-ts`
+- On all other events: the script checks elapsed time since the last prompt; if less than `_min_seconds`, the sound is skipped
+- Set to `0` to always play sounds (original behavior)
+
+Configure via `/closs-configure threshold 30` or edit `config/sound-map.json` directly.
+
 ## Modifying Sound Mappings
 
 Edit `config/sound-map.json` directly:
 ```json
 {
+  "_min_seconds": 30,
   "Stop": "1-mariano-closs-ahi-estaaaaa-gooool.mp3",
   "Notification": "2-mariano-closs-atencion.mp3",
   "PostToolUseFailure": "3-pipa-pipa-pipa-no-no-no.mp3"

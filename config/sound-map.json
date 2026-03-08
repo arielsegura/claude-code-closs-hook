@@ -1,5 +1,6 @@
 {
   "_comment": "Map hook event names to MP3 filenames in sounds/. Empty string to disable.",
+  "_min_seconds": 30,
   "Stop":               "1-mariano-closs-ahi-estaaaaa-gooool.mp3",
   "Notification":       "2-mariano-closs-atencion.mp3",
   "SessionStart":       "",

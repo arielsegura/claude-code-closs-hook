@@ -87,6 +87,19 @@ This command lets you:
 /closs-configure PreToolUse        # Disable PreToolUse
 ```
 
+## Minimum Duration Threshold
+
+By default, sounds only play when Claude has been working for **30+ seconds**. This prevents constant noise on quick interactions and turns sounds into useful "Claude is done!" notifications.
+
+Configure the threshold:
+```
+/closs-configure threshold 30   # Only play after 30+ seconds (default)
+/closs-configure threshold 60   # Only play after 60+ seconds
+/closs-configure threshold 0    # Always play sounds (no threshold)
+```
+
+Or edit `_min_seconds` in `config/sound-map.json` directly.
+
 ## Manual Configuration
 
 Edit `config/sound-map.json` directly:
@@ -94,6 +107,7 @@ Edit `config/sound-map.json` directly:
 ```json
 {
   "_comment": "Map hook event names to MP3 filenames in sounds/. Empty string to disable.",
+  "_min_seconds": 30,
   "Stop": "1-mariano-closs-ahi-estaaaaa-gooool.mp3",
   "Notification": "2-mariano-closs-atencion.mp3",
   "PostToolUseFailure": "3-pipa-pipa-pipa-no-no-no.mp3",
