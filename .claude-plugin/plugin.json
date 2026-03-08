@@ -1,0 +1,6 @@
+{
+  "name": "closs",
+  "version": "1.0.0",
+  "description": "Play Mariano Closs (Argentine football narrator) sounds on Claude Code lifecycle hook events.",
+  "author": { "name": "Ariel Segura" }
+}

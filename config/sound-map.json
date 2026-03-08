@@ -1,0 +1,15 @@
+{
+  "_comment": "Map hook event names to MP3 filenames in sounds/. Empty string to disable.",
+  "Stop":               "1-mariano-closs-ahi-estaaaaa-gooool.mp3",
+  "Notification":       "2-mariano-closs-atencion.mp3",
+  "SessionStart":       "",
+  "SessionEnd":         "",
+  "UserPromptSubmit":   "",
+  "PreToolUse":         "",
+  "PostToolUse":        "",
+  "PostToolUseFailure": "3-pipa-pipa-pipa-no-no-no.mp3",
+  "TaskCompleted":      "",
+  "SubagentStop":       "",
+  "SubagentStart":      "",
+  "PreCompact":         ""
+}
